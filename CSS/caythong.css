@@ -42,7 +42,7 @@ button:focus-visible { outline: 2px solid #ffdb87; outline-offset: 4px; }
 .letter-heading { display: flex; align-items: center; gap: 12px; }
 .letter-heading h1 { font: italic bold clamp(25px,5.8vw,62px)/1.3 'Brush Script MT','Segoe Script',Georgia,serif; color: #b01913; white-space: nowrap; }
 .holly { font-size: clamp(24px,5vw,55px); }
-.santa-stamp { margin-left: auto; padding: 8px; background: #b62820; border: 6px dotted #fff2d8; outline: 2px solid #dcb48e; transform: rotate(5deg); font-size: clamp(28px,6vw,64px); box-shadow: 2px 3px 5px #63331e44; }
+.ngoc-y-stamp { margin-left: auto; padding: 8px; background: #b62820; border: 6px dotted #fff2d8; outline: 2px solid #dcb48e; transform: rotate(5deg); font-size: clamp(28px,6vw,64px); box-shadow: 2px 3px 5px #63331e44; }
 .postmark { position: absolute; right: 15%; top: 15%; border: 3px double #8b5036; border-radius: 50%; width: 65px; height: 65px; display: grid; place-items: center; font-size: 36px; opacity: .7; transform: rotate(-10deg); }
 .postmark span { position: absolute; left: 90%; font-size: 30px; }
 .letter-heart { text-align: center; color: #b7271b; font-size: clamp(15px,2.8vw,28px); margin: 1% 0 6%; }
@@ -58,7 +58,7 @@ button:focus-visible { outline: 2px solid #ffdb87; outline-offset: 4px; }
 .letter-gifts { right: -1%; transform: rotate(7deg); }
 #letter-dialog[open] .letter-scene { animation: letter-appear .45s ease-out; }
 @keyframes letter-appear { from { opacity: 0; transform: translateY(35px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@media(max-width: 600px) { .letter-scene { aspect-ratio: .95; margin-inline: 0; } .letter-paper { inset-inline: 3%; padding: 9% 5%; } .letter-heading { gap: 4px; } .letter-heading h1 { font-size: 7vw; } .santa-stamp { font-size: 7vw; padding: 4px; border-width: 3px; } .holly { font-size: 6vw; } .postmark { width: 44px; height: 44px; font-size: 25px; right: 16%; top: 22%; } .letter-heart { margin: 5% 0 18%; } .letter-lines { gap: 7vw; } }
+@media(max-width: 600px) { .letter-scene { aspect-ratio: .95; margin-inline: 0; } .letter-paper { inset-inline: 3%; padding: 9% 5%; } .letter-heading { gap: 4px; } .letter-heading h1 { font-size: 7vw; } .ngoc-y-stamp { font-size: 7vw; padding: 4px; border-width: 3px; } .holly { font-size: 6vw; } .postmark { width: 44px; height: 44px; font-size: 25px; right: 16%; top: 22%; } .letter-heart { margin: 5% 0 18%; } .letter-lines { gap: 7vw; } }
 @media(prefers-reduced-motion: reduce) { #letter-dialog[open] .letter-scene { animation: none; } }
 .music-controls { position: fixed; z-index: 5; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); padding: 8px 12px 8px 8px; border: 1px solid #ffffff26; border-radius: 30px; background: #08182bc9; backdrop-filter: blur(10px); box-shadow: 0 4px 20px #0003; }
 .music-controls button { white-space: nowrap; font-size: 14px; }

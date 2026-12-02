@@ -242,7 +242,7 @@ const starPositions=new Float32Array(600*3);
 for(let i=0;i<600;i++){starPositions[i*3]=(Math.random()-.5)*110;starPositions[i*3+1]=8+Math.random()*40;starPositions[i*3+2]=-25-Math.random()*40;}
 const starGeo=new THREE.BufferGeometry();starGeo.setAttribute('position',new THREE.BufferAttribute(starPositions,3));
 scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:'#dbeaff',size:.065,sizeAttenuation:true})));
-// Sculpted sleigh, Santa and airborne reindeer. Forward is negative X.
+// Sculpted sleigh, Ngọc Y and airborne reindeer. Forward is negative X.
 const flight=new THREE.Group();scene.add(flight);
 const velvet=new THREE.MeshStandardMaterial({color:'#c8102e',roughness:.3,metalness:.15});
 const trim=new THREE.MeshStandardMaterial({color:'#ffd15a',metalness:.75,roughness:.22,emissive:'#d58a12',emissiveIntensity:.25});
@@ -271,39 +271,39 @@ for(const z of [-.52,.52]) {
  }
 }
 box(sleigh,velvet,.25,.35,0,1.1,.25,.75);
-// Gift boxes rising behind Santa.
+// Gift boxes rising behind Ngọc Y.
 for(let i=0;i<3;i++) {
  const x=.7+i*.24,z=(i%2-.5)*.48,y=.95+i*.12;
  const m=i===1?green:velvet;box(sleigh,m,x,y,z,.43,.48,.4);
  box(sleigh,trim,x,y,z,.07,.5,.42);box(sleigh,trim,x,y+.25,z,.45,.035,.07);
  for(const s of [-1,1]) {const bow=mesh(new THREE.TorusGeometry(.08,.018,6,16),trim,sleigh,x+s*.07,y+.31,z);bow.rotation.y=s*.5;}
 }
-// Santa faces forward toward the reindeer and holds both reins.
-const santa=new THREE.Group();santa.position.set(-.2,.56,0);sleigh.add(santa);
-ball(santa,velvet,0,.45,0,.46,.56,.38);
-ball(santa,black,-.36,.02,.21,.3,.15,.14);ball(santa,black,-.36,.02,-.21,.3,.15,.14);
-const belt=mesh(new THREE.CylinderGeometry(.465,.465,.13,28),black,santa,0,.3,0);belt.scale.z=.83;
-box(santa,trim,-.05,.3,.39,.19,.17,.045);
-const santaHead=new THREE.Group();santaHead.rotation.y=-Math.PI/2;santa.add(santaHead);
-ball(santaHead,skin,-.06,1.1,0,.34,.36,.31);
-ball(santaHead,furWhite,-.11,.89,.2,.33,.3,.2);
-for(let i=0;i<9;i++){const a=i/8*Math.PI;ball(santaHead,furWhite,-.1+Math.cos(a)*.26,.98-Math.sin(a)*.18,.28,.095,.14,.07);}
-for(const x of [-.22,.09])ball(santaHead,black,x,1.17,.285,.026);
-ball(santaHead,skin,-.08,1.09,.36,.09,.065,.065);
-for(const s of [-1,1])ball(santaHead,furWhite,-.08+s*.11,1.02,.34,.14,.055,.055);
+// Ngọc Y faces forward toward the reindeer and holds both reins.
+const ngocY=new THREE.Group();ngocY.position.set(-.2,.56,0);sleigh.add(ngocY);
+ball(ngocY,velvet,0,.45,0,.46,.56,.38);
+ball(ngocY,black,-.36,.02,.21,.3,.15,.14);ball(ngocY,black,-.36,.02,-.21,.3,.15,.14);
+const belt=mesh(new THREE.CylinderGeometry(.465,.465,.13,28),black,ngocY,0,.3,0);belt.scale.z=.83;
+box(ngocY,trim,-.05,.3,.39,.19,.17,.045);
+const ngocYHead=new THREE.Group();ngocYHead.rotation.y=-Math.PI/2;ngocY.add(ngocYHead);
+ball(ngocYHead,skin,-.06,1.1,0,.34,.36,.31);
+ball(ngocYHead,furWhite,-.11,.89,.2,.33,.3,.2);
+for(let i=0;i<9;i++){const a=i/8*Math.PI;ball(ngocYHead,furWhite,-.1+Math.cos(a)*.26,.98-Math.sin(a)*.18,.28,.095,.14,.07);}
+for(const x of [-.22,.09])ball(ngocYHead,black,x,1.17,.285,.026);
+ball(ngocYHead,skin,-.08,1.09,.36,.09,.065,.065);
+for(const s of [-1,1])ball(ngocYHead,furWhite,-.08+s*.11,1.02,.34,.14,.055,.055);
 const blush=new THREE.MeshStandardMaterial({color:'#ee8a80'});
-ball(santaHead,blush,-.29,1.08,.21,.065,.04,.03);ball(santaHead,blush,.19,1.08,.23,.06,.04,.03);
+ball(ngocYHead,blush,-.29,1.08,.21,.065,.04,.03);ball(ngocYHead,blush,.19,1.08,.23,.06,.04,.03);
 // Curved floppy hat with a white brim and pompom.
 const hatPoints=[V(-.06,1.35,0),V(-.02,1.62,0),V(.17,1.82,0),V(.42,1.71,0)];
-for(let i=0;i<hatPoints.length;i++)ball(santaHead,velvet,hatPoints[i].x,hatPoints[i].y,0,.31-i*.065,.22-i*.035,.29-i*.06);
-const brim=mesh(new THREE.TorusGeometry(.31,.075,10,32),furWhite,santa,-.06,1.37,0);brim.rotation.x=Math.PI/2;
-ball(santaHead,furWhite,.46,1.68,0,.105);
+for(let i=0;i<hatPoints.length;i++)ball(ngocYHead,velvet,hatPoints[i].x,hatPoints[i].y,0,.31-i*.065,.22-i*.035,.29-i*.06);
+const brim=mesh(new THREE.TorusGeometry(.31,.075,10,32),furWhite,ngocY,-.06,1.37,0);brim.rotation.x=Math.PI/2;
+ball(ngocYHead,furWhite,.46,1.68,0,.105);
 for(const side of [-1,1]) {
  const z=side*.26;
- rod(santa,velvet,[-.1,.68,side*.31],[-.38,.53,z],.13);
- rod(santa,velvet,[-.38,.53,z],[-.57,.76,z],.12);
- ball(santa,furWhite,-.57,.76,z,.125);
- ball(santa,velvet,-.65,.76,z,.13,.1,.11);
+ rod(ngocY,velvet,[-.1,.68,side*.31],[-.38,.53,z],.13);
+ rod(ngocY,velvet,[-.38,.53,z],[-.57,.76,z],.12);
+ ball(ngocY,furWhite,-.57,.76,z,.125);
+ ball(ngocY,velvet,-.65,.76,z,.13,.1,.11);
 }
 // Independent reindeer models with horizontal bodies, bent legs and branched antlers.
 const flyingDeer=[];
