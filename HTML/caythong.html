@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Đêm Giáng sinh</title>
+<link rel="stylesheet" href="../CSS/caythong.css">
+<link rel="stylesheet" href="../CSS/letter-artwork.css?v=3">
+</head>
+<body>
+<main id="scene" aria-label="Cảnh Giáng sinh 3D: cây thông phủ tuyết, quà tặng, người tuyết và tuần lộc"></main>
+<div id="loading" role="status">Đang thắp sáng đêm Giáng sinh…</div>
+<dialog id="letter-dialog" aria-labelledby="letter-title">
+ <button class="letter-close" type="button" aria-label="Đóng lá thư" autofocus>×</button>
+ <button class="sealed-envelope" type="button" aria-label="Mở phong thư gửi Ngọc Y">
+  <img class="sealed-artwork" src="../Assets/christmas-envelope-ngoc-y.png" alt="Phong thư gửi Ngọc Y với nơ lụa đỏ, dấu sáp cây thông, tem Santa, người tuyết và quà giữa đêm tuyết dưới ánh trăng" width="1536" height="1024" draggable="false">
+  <span class="sealed-address">Gửi Ngọc Y ♡</span>
+  <span class="sealed-stamp" aria-hidden="true">🎅</span>
+  <span class="sealed-postmark" aria-hidden="true">❄ ≋</span>
+  <span class="sealed-ribbon" aria-hidden="true"></span>
+  <span class="sealed-bow" aria-hidden="true">🎀</span>
+  <span class="sealed-wax" aria-hidden="true">♧</span>
+  <span class="sealed-snowman" aria-hidden="true">⛄</span>
+  <span class="sealed-gifts" aria-hidden="true">🎁</span>
+  <span class="sealed-hint">Chạm để mở thư</span>
+ </button>
+ <div class="letter-scene">
+  <img class="christmas-stationery" src="../Assets/christmas-letter.png" alt="Thư Giáng Sinh trên giấy kem viền đỏ xanh, nơ chuông, các dòng viết thư và người tuyết bên quà tặng" width="1200" height="1310">
+  <!-- Bạn có thể bấm trực tiếp lên lá thư để viết và xuống dòng bằng Enter. -->
+  <textarea class="letter-message" aria-label="Tên người nhận và lời chúc Giáng sinh" placeholder="Viết lời chúc của bạn ở đây nhé!" spellcheck="false">Gửi Ngọc Y,
+Chúc bạn một Giáng sinh vui vẻ!</textarea>
+  <!-- ===== HẾT PHẦN LỜI CHÚC ===== -->
+  <div class="envelope-back" aria-hidden="true"></div>
+  <article class="letter-paper">
+   <div class="letter-heading">
+    <span class="holly" aria-hidden="true">🎄</span>
+    <h1 id="letter-title">Ngọc Y</h1>
+    <span class="santa-stamp" aria-hidden="true">🎅</span>
+   </div>
+   <div class="postmark" aria-hidden="true">❄<span>〰〰</span></div>
+   <div class="letter-heart" aria-hidden="true">──── ♡ ────</div>
+   <div class="letter-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="paper-landscape" aria-hidden="true">❄　♧　♧　⌂　♧　❄</div>
+  </article>
+  <div class="envelope-front" aria-hidden="true"></div>
+  <div class="letter-cord" aria-hidden="true"></div>
+  <div class="wax-seal" aria-hidden="true">♧</div>
+  <span class="letter-snowman" aria-hidden="true">⛄</span>
+  <span class="letter-gifts" aria-hidden="true">🎁</span>
+ </div>
+</dialog>
+<script>
+window.addEventListener('error', function () {
+ const loading = document.getElementById('loading');
+ if (loading) loading.textContent = 'Không khởi tạo được cảnh 3D. Hãy thử mở trang bằng Chrome hoặc Edge có hỗ trợ WebGL.';
+});
+</script>
+<script src="../JS/caythong.bundle.js"></script>
+<script src="../JS/letter-envelope.js?v=3"></script>
+<script src="../JS/caythong-music.js?v=3"></script>
+<script src="../JS/christmas-youtube.js?v=2"></script>
+</body>
+</html>
